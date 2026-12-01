@@ -128,6 +128,12 @@ losing scope, starting duplicate work, or confusing a run with verified delivery
    the owning ledger (pending gates, uncommitted Office records, open linked
    issues), not only the latest run's result.
 
+   For an authorized read-only verdict, stream the Markdown directly to
+   `multica issue comment add <issue> --content-stdin` and read back the comment.
+   Do not create or edit a file in the repository to stage the verdict, even
+   temporarily. When auditing read-only work, count a create-and-delete in the
+   checkout as a write even if the final `git status` is clean.
+
 7. **Close the knowledge loop once.** Follow the owning repository's closeout
    policy when the working session ends. Reuse its existing scope and capture
    proposal; delegate a librarian only when that policy routes to one. Record a
