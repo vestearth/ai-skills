@@ -68,8 +68,8 @@ change the parent model, defaults, or authorization/completion gates.
 | Complexity | Claude Code | Codex |
 | --- | --- | --- |
 | `quick` | Haiku; existing `scout` only when delegation is appropriate | `gpt-6-luna`, `low` |
-| `build` | Sonnet, `medium` when supported; existing `worker` for resolved instructions | `gpt-6.1-sol`, `medium` |
-| `deep` | Opus, `high` when supported | `gpt-6.1-sol`, `high`; advise `xhigh` when needed |
+| `build` | Sonnet, `medium` when supported; existing `worker` for resolved instructions | `gpt-6.2-sol`, `medium` |
+| `deep` | Opus, `high` when supported | `gpt-6.2-sol`, `high`; advise `xhigh` when needed |
 
    - **Claude:** use supported aliases rather than fixed version numbers.
      `opusplan` uses Opus in plan mode and Sonnet in execution; it does not
@@ -80,9 +80,11 @@ change the parent model, defaults, or authorization/completion gates.
      `Enter`, `/model <name>`, and `/effort <level>` can save defaults: never
      present them as session-only. Do not execute a switch, write settings, or
      set global overrides. See [model configuration](https://code.claude.com/docs/en/model-config).
-   - **Codex:** for a highly ambiguous investigation or a demonstrated Sol
-     capability gap, advise `gpt-6-astra`, `xhigh`. If Sol 6.1 is unavailable
-     but Sol 6 supports the requested effort, recommend `gpt-6-sol` instead.
+   - **Codex:** GPT-6.2 Sol is the default recommendation for coding work.
+     GPT-6.1 Sol is the previous generation. Recommend it as a fallback if
+     `gpt-6.2-sol` is unavailable and `gpt-6.1-sol` supports the requested
+     effort in the current catalog. For a highly ambiguous investigation or a
+     demonstrated Sol capability gap, advise `gpt-6.2-astra`, `xhigh`.
      If no suitable option is available, retain the current model and report
      the limitation; do not claim a switch. Do not default to `max`, `ultra`,
      or Fast. Use existing explorer/worker roles only when permitted. This
