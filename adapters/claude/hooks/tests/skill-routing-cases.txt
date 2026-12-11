@@ -50,3 +50,10 @@ match	humanizer	ตรงไหนดูเป็น AI บ้าง
 nomatch	humanizer	ลบ watermark ออกจากรูปนี้
 nomatch	humanizer	rewrite function นี้ใหม่
 nomatch	humanizer	ai-skills มี skill อะไรบ้าง
+match	post-merge-cleanup	PR merge แล้ว ช่วยเก็บกวาดหลัง merge ให้หน่อย
+match	post-merge-cleanup	ลบ worktree vs097 กับ vs100 ได้เลย
+match	post-merge-cleanup	ลบ branch ที่ merge แล้วบน GitHub ด้วย
+match	post-merge-cleanup	สลับ checkout หลักไป main
+nomatch	post-merge-cleanup	เก็บกวาด slop ใน diff ก่อน commit
+nomatch	post-merge-cleanup	merge PR นี้ได้ไหม
+match	deslop	เก็บกวาด slop ใน diff ก่อน commit

@@ -97,6 +97,7 @@ tech-lead-review~architecture, cross-team impact, long-term maintainability~arch
 decision-grilling~stress-test แผน/design ก่อนลงมือ~ควรใช้|ตัดสินใจ|trade off|เลือกแบบไหน|approach ไหน|ดีกว่ากัน
 decision-wayfinding~ปัญหาใหญ่/ยังไม่ชัด หลาย session → decision map ก่อน spec~wayfind|decision map|not yet known|still unclear|unknowns|ยังไม่ชัด|ยังไม่รู้จะ|หลาย session|multi session|หลายเรื่องต้องตัดสินใจ
 deslop~กวาด AI slop ออกจาก diff ก่อน commit/handoff~slop|cleanup|ก่อน commit|tidy|เก็บกวาด
+post-merge-cleanup~เก็บกวาดหลัง merge: worktree, branch local/remote, checkout หลัก — audit + recovery SHA ก่อนลบ~หลัง merge|after merge|post merge|ลบ worktree|worktree remove|เก็บกวาด worktree|merged branch|branch ที่ merge|ลบ branch|delete branch|prune branch|สลับ checkout|checkout หลัก
 remove-ai-marks~ลบ AI provenance (invisible unicode / C2PA / EXIF) จากไฟล์ที่เราเป็นเจ้าของ~watermark|ลายน้ำ|c2pa|content credentials|exif| xmp |invisible unicode|zero width|synthid|ai provenance
 humanizer~เกลาสำนวนที่ดูเป็น AI (EN/TH) โดยไม่เปลี่ยนข้อเท็จจริง/ตัวเลข/path~humaniz| de ai |ai sounding|sounds like ai|ai writing|เกลา|สำนวน|เหมือน ?ai ?เขียน|ดูเป็น ?ai|ลดความเป็น ?ai|เป็นธรรมชาติ
 sprint-planning~แปลง goal/backlog เป็น scope + acceptance criteria~sprint|backlog|roadmap|วางแผน|แผนงาน

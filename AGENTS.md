@@ -53,6 +53,7 @@ Recommended skills:
 - session-handoff
 - defect-class-sweep
 - deslop
+- post-merge-cleanup
 - permission-tuner
 - mcp-audit
 - model-router

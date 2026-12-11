@@ -44,6 +44,7 @@ and even when the change is otherwise in scope.
 - Compacting current work for another agent, session, reviewer, or continuation -> `ai-skills/skills/session-handoff/SKILL.md`
 - Hunting siblings of a defect you just fixed, across services -> `ai-skills/skills/defect-class-sweep/SKILL.md`
 - Sweeping a finished diff for AI-generated slop before commit or handoff -> `ai-skills/skills/deslop/SKILL.md`
+- Tidying worktrees, merged local and remote branches, and the main checkout after a merge or promote -> `ai-skills/skills/post-merge-cleanup/SKILL.md`
 - Snapshotting working state before context compaction -> `ai-skills/skills/session-handoff/SKILL.md`
 - Repeated permission prompts that should become allow/deny rules -> `ai-skills/skills/permission-tuner/SKILL.md`
 - Auditing MCP servers for token overhead, redundancy, or usage -> `ai-skills/skills/mcp-audit/SKILL.md`

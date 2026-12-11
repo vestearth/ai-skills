@@ -73,6 +73,7 @@ the full v4 Tech Lead OS complete.
 | `session-handoff` | Compacting current work into a handoff for another agent, session, reviewer, or future continuation — including snapshotting critical working state before context compaction and restoring it after |
 | `defect-class-sweep` | Hunting every instance of a defect class across services, scoped by capability rather than file proximity |
 | `deslop` | Sweeping a finished diff or branch for AI-generated slop before commit, review, or handoff |
+| `post-merge-cleanup` | Tidying up after a merge or promote in one audited pass — worktrees, local and remote branches, the main checkout, and closed leftovers — deleting only the rows the user confirms, each with a recovery SHA |
 | `permission-tuner` | Turning repeated permission prompts into proposed risk-tiered allow/deny rules |
 | `mcp-audit` | Auditing connected MCP servers for tool-count overhead, redundancy, and actual usage |
 | `model-router` | Advising model/effort for Claude Code, Codex, and Cursor with shared complexity/risk rules, runner-specific mappings, and reviewer model checks |
