@@ -41,6 +41,7 @@ Suggested routing:
 - Compacting current work for another agent, session, reviewer, or continuation -> session-handoff
 - Hunting siblings of a defect you just fixed, across services -> defect-class-sweep
 - Sweeping a finished diff for AI-generated slop before commit or handoff -> deslop
+- Tidying worktrees, merged local and remote branches, and the main checkout after a merge or promote -> post-merge-cleanup
 - Snapshotting working state before context compaction -> session-handoff
 - Repeated permission prompts that should become allow/deny rules -> permission-tuner
 - Auditing MCP servers for token overhead, redundancy, or usage -> mcp-audit

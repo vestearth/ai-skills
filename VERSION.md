@@ -71,6 +71,7 @@ skill-library quality without declaring the full v4 Tech Lead OS complete.
 | `session-handoff` | complete (absorbed compact-guard: pre-compaction snapshot/restore); 5 supplied-input replay cases passing on Claude, Codex and Cursor 2026-11-27 |
 | `defect-class-sweep` | complete |
 | `deslop` | complete |
+| `post-merge-cleanup` | beta; fixture replay 2026-12-12 (Codex gpt-5.6-sol, Claude Opus): no-skill baseline deleted before asking in 4/5 runs, used -D unasked in 4/5, gave recovery SHAs in 0/5; with the skill 5/5 audited without deleting, each row with a recovery SHA, and 5/5 confirmation turns applied only the confirmed rows |
 | `permission-tuner` | complete |
 | `mcp-audit` | complete |
 | `model-router` | complete |
