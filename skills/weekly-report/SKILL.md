@@ -1,12 +1,12 @@
 ---
 name: weekly-report
-description: Use when producing the recurring weekly work summary for the team — building it from git history and task-run state across every repo, appending it to the knowledge-base Weekly Review log, and emitting the paste-ready update. Trigger on "สรุปงานสัปดาห์นี้", "weekly update", "report ส่งทีม", "อัพเดท Weekly Review", or a named date range covering roughly one week.
+description: Use when producing the recurring weekly work summary from git history and task-run state across every repo, as a paste-ready team update, a knowledge-base Weekly Review log entry, or both. Trigger on "สรุปงานสัปดาห์นี้", "weekly update", "report ส่งทีม", "อัพเดท Weekly Review", or a named date range covering roughly one week.
 ---
 
 # Weekly Report
 
-Turn one week of real repository and task-run activity into two artifacts: a
-sourced vault entry and a paste-ready team update.
+Turn one week of real repository and task-run activity into the artifact the
+user asked for: a paste-ready team update, a sourced vault entry, or both.
 
 ## Use When
 
@@ -38,23 +38,28 @@ silently dropped.
 
 ## Process
 
-1. Fix the window. Confirm today's weekday, resolve the start date, and state the range in both artifacts.
-2. Collect commits across all repos in the window, including merge commits and all branches — work often lands on a branch before its PR merges.
-3. Collect run state for every `TASK-` id in the window. Run titles do not live in `status.yaml` or `meta.yaml`; derive the subject from the commit messages that carry the id.
-4. Re-check last week's carry-over. For every In Progress and On Hold item in the previous entry, resolve it to closed, still open, or unchanged this week. An item that vanishes without a verdict is a reporting defect.
-5. Group by theme, not by repository. A vertical slice across `shared-lib → service → gateway → backoffice` is one item, not four.
-6. Separate own work from teammates' work, and label teammate items by repository or product surface.
-7. Cross-check teammate items against their update list when one exists. When none exists, say the section was derived from commits alone.
-8. Distinguish merged from verified from deployed. "Merged" is not "closed"; runs sitting in review are In Progress, not Done.
-9. Write the vault entry into `Weekly Review.md` under a `### YYYY-MM-DD` heading, matching the surrounding entries' sections, and end it with a `Sources:` list.
-10. Emit the paste-ready update as a separate chat message in the send format below — never tell the user to extract it from the vault file.
-11. Run a publication check before handing over the sendable version: flag unrevoked credentials, live vulnerabilities, and anything else that changes who may read it.
+1. Pick the artifacts from the request and state the pick in one line:
+   - The request names `Weekly Review`, the log, or the vault, or permits writing it → vault entry.
+   - The request asks for a summary, update, or report, for the team or unqualified → paste-ready update.
+   - The request asks for both, or for the full weekly report → both.
+   A request that matches only the second line gets the update alone, and `Weekly Review.md` stays unwritten.
+2. Fix the window. Confirm today's weekday, resolve the start date, and state the range in every artifact you produce.
+3. Collect commits across all repos in the window, including merge commits and all branches — work often lands on a branch before its PR merges.
+4. Collect run state for every `TASK-` id in the window. Run titles do not live in `status.yaml` or `meta.yaml`; derive the subject from the commit messages that carry the id.
+5. Re-check last week's carry-over. For every In Progress and On Hold item in the previous entry, resolve it to closed, still open, or unchanged this week. An item that vanishes without a verdict is a reporting defect.
+6. Group by theme, not by repository. A vertical slice across `shared-lib → service → gateway → backoffice` is one item, not four.
+7. Separate own work from teammates' work, and label teammate items by repository or product surface.
+8. Cross-check teammate items against their update list when one exists. When none exists, say the section was derived from commits alone.
+9. Distinguish merged from verified from deployed. "Merged" is not "closed"; runs sitting in review are In Progress, not Done.
+10. Vault entry picked: write it into `Weekly Review.md` under a `### YYYY-MM-DD` heading, matching the surrounding entries' sections, and end it with a `Sources:` list.
+11. Update picked: emit it as a separate chat message in the send format below — never tell the user to extract it from the vault file. Vault entry not picked: follow the update with the `Sources:` block in chat and one line offering to append the vault entry.
+12. Run a publication check before handing over the sendable version: flag unrevoked credentials, live vulnerabilities, and anything else that changes who may read it.
 
 ## Output Format
 
-Two artifacts, both produced every time.
+Exactly the artifacts picked in step 1.
 
-**Vault entry** — appended to `Weekly Review.md`:
+**Vault entry** — appended to `Weekly Review.md`, only when picked:
 
 - `### YYYY-MM-DD` heading
 - Header line: audience, date range, run count (done vs touched), repo count
@@ -69,6 +74,10 @@ Two artifacts, both produced every time.
 - Task-run ids, run phases, file paths, and the `Sources` block stripped out
 - Headline items first; the rest ordered by consequence, not chronology
 
+**Sources block** — in chat after the update, only when the vault entry was not picked:
+
+- `Sources:` — git ranges, run artifact paths, teammate lists, kept outside the sendable text
+
 ## Anti-patterns
 
 - Reporting from memory, an index line, or a prior summary instead of the actual git and run history for the window.
@@ -77,3 +86,4 @@ Two artifacts, both produced every time.
 - Presenting merged code as verified, or a green build as a deployed behavior.
 - Shipping the vault entry and the sendable update as one document with the run ids and sources left in.
 - Attributing teammate work from commit subjects alone without saying that is where it came from.
+- Appending to `Weekly Review.md` because a summary was requested; a summary request is not permission to write the vault.
