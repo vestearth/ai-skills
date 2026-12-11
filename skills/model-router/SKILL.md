@@ -1,13 +1,13 @@
 ---
 name: model-router
-description: Use when choosing model or effort for a new task or subtask, before review or audit delegation, or when task complexity does not match the running model in Claude Code, Codex, or Cursor.
+description: Use when choosing model or effort for a new task or subtask, before review or audit delegation, or when task complexity does not match the running model in Claude Code or Codex.
 ---
 
 # Model Router
 
 ## Use When
 
-- Starting a task in Claude Code, Codex, or Cursor with guidance supplied.
+- Starting a task in Claude Code or Codex with guidance supplied.
 - Considering permitted delegation, especially a review or completion audit.
 - Task complexity visibly does not match the running model's capabilities.
 
@@ -58,12 +58,18 @@ change the parent model, defaults, or authorization/completion gates.
      target-repo/task requirements, or human authorization gates.
 3. Apply the runner mapping below as a recommendation, not a model switch.
    Prefer the current available catalog over a stale name/effort in this table.
+   When the user explicitly asks for Auto or a Codex routing recommendation,
+   use `auto-model-router` if available for the model, effort, and speed preview.
+   Its risk floors take precedence over this table for that recommendation.
+   For example, a bounded production fix can be `build` here and still meet
+   Auto's `critical` floor. Office risk, verification requirements, and
+   authorization gates apply regardless of the recommendation.
 
-| Complexity | Claude Code | Codex | Cursor |
-| --- | --- | --- | --- |
-| `quick` | Haiku; existing `scout` only when delegation is appropriate | `gpt-6-luna`, `low` | Current model/Auto; advise an available lighter model only if useful |
-| `build` | Sonnet, `medium` when supported; existing `worker` for resolved instructions | `gpt-6.1-sol`, `medium` | Current model/Auto if capable of meeting the quality bar |
-| `deep` | Opus, `high` when supported | `gpt-6.1-sol`, `high`; advise `xhigh` when needed | Advise an available reasoning model through per-task context |
+| Complexity | Claude Code | Codex |
+| --- | --- | --- |
+| `quick` | Haiku; existing `scout` only when delegation is appropriate | `gpt-6-luna`, `low` |
+| `build` | Sonnet, `medium` when supported; existing `worker` for resolved instructions | `gpt-6.1-sol`, `medium` |
+| `deep` | Opus, `high` when supported | `gpt-6.1-sol`, `high`; advise `xhigh` when needed |
 
    - **Claude:** use supported aliases rather than fixed version numbers.
      `opusplan` uses Opus in plan mode and Sonnet in execution; it does not
@@ -81,13 +87,6 @@ change the parent model, defaults, or authorization/completion gates.
      the limitation; do not claim a switch. Do not default to `max`, `ultra`,
      or Fast. Use existing explorer/worker roles only when permitted. This
      skill does not change the separately installed Auto sidecar's policy.
-   - **Cursor oracle mode:** pass only the relevant guidance inline per task;
-     do not install persistent rules, skills, or agents. Mentioning Cursor in
-     frontmatter does not wire or load the skill. Check guidance use only in
-     that supplied context, not automatic skill discovery. `inherit` means
-     the parent's model, not a separate Auto selection. Do not assume Codex
-     model IDs or effort controls are supported by the Cursor account. See
-     [Cursor subagents](https://cursor.com/docs/subagents).
 4. Apply the **delegation and review preflight**:
    - Work solo by default. Delegate only with authorization and a bounded,
      useful subtask; do not create agents or a mandatory multi-agent pipeline.
@@ -136,5 +135,3 @@ skill or a successful installation command is not evidence of a model switch.
   declined advice.
 - Setting `CLAUDE_CODE_SUBAGENT_MODEL` in Claude Code — it silently overrides
   every agent's `model:` frontmatter and breaks the scout/worker tiering.
-- Claiming Cursor auto-discovery, model execution, or quota savings from skill
-  text, installation exit codes, or recommendations alone.
