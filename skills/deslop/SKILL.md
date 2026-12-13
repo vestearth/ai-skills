@@ -8,7 +8,7 @@ description: Use when sweeping a finished diff or branch for AI-generated slop â
 ## Use When
 
 - A change is functionally complete and the diff should be cleaned before commit or review.
-- Reviewing output produced by a subagent or another AI lane (Codex, Cursor) before accepting it.
+- Reviewing output produced by a subagent or another AI lane (Codex, Grok Build) before accepting it.
 - A diff feels larger or more complex than the request required.
 - The user asks to remove slop, boilerplate, over-engineering, or unrequested additions.
 
