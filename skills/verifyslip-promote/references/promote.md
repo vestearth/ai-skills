@@ -9,6 +9,9 @@ on it. Last checked on 2026-10-31.
 - `R`: the local checkout of `REPO` (`slip-api` or `slip-system`).
 - `TASK`: the open `TASK-VS-NNN` run. `TMP`: a scratch directory outside every repo.
 - `OLD_REV` / `NEW_REV`: task-definition revisions recorded in steps 3 and 6.
+- `MAIN_SHA`: the full `origin/main` SHA whose commits Earth approved, recorded in
+  step 1. In a new shell, set `MAIN_SHA`, `T1` and `T2` to the recorded values. Never
+  recompute `MAIN_SHA` from `origin/main`: any fetch may have moved it.
 - Every AWS call: `export AWS_PROFILE=vestearth AWS_REGION=ap-southeast-1`.
 
 | Env | Cluster | Services | Workflow (trigger) | Image tag |
@@ -27,7 +30,8 @@ prod services have no circuit breaker (checked 2026-10-31).
 
 ```bash
 git -C "$R" fetch origin --prune
-git -C "$R" log --no-merges --format='%h %an %ad %s' --date=short origin/staging..origin/main
+MAIN_SHA=$(git -C "$R" rev-parse origin/main); echo "MAIN_SHA=$MAIN_SHA"   # record it with the scope
+git -C "$R" log --no-merges --format='%h %an %ad %s' --date=short "origin/staging..$MAIN_SHA"
 git -C "$R" log --no-merges --format='%h %an %ad %s' --date=short origin/prod..origin/staging
 # prod must run origin/prod; anything else means an unrecorded deploy or one in flight
 echo "want production-sha-$(git -C "$R" rev-parse origin/prod | cut -c1-7)"
@@ -48,9 +52,10 @@ Prod receives both lists. Every commit in them must belong to the approved work.
 blocks in this file line by line. When a line prints `STOP`, do not run the rest.
 
 ```bash
-T1=$(git -C "$R" merge-tree --write-tree origin/staging origin/main) || { echo "STOP: conflict"; echo "$T1"; }
-C1=$(git -C "$R" commit-tree "$T1" -p origin/staging -p origin/main -m "dry run: main into staging")
+T1=$(git -C "$R" merge-tree --write-tree origin/staging "$MAIN_SHA") || { echo "STOP: conflict"; echo "$T1"; }
+C1=$(git -C "$R" commit-tree "$T1" -p origin/staging -p "$MAIN_SHA" -m "dry run: main into staging")
 T2=$(git -C "$R" merge-tree --write-tree origin/prod "$C1") || { echo "STOP: conflict"; echo "$T2"; }
+echo "T1=$T1 T2=$T2"   # record both
 git -C "$R" diff --stat origin/staging "$T1"   # only files of the staging..main commits
 git -C "$R" diff --stat origin/prod "$T2"      # only files of both scope lists; no ecs/ or .github/ lines
 git -C "$R" diff --stat origin/staging "$T2"   # prod-only files show here, so the merge keeps them
@@ -96,8 +101,9 @@ PR=$(gh pr create -R "SparqLab/$REPO" --base staging --head main \
   --title "deploy(staging): <scope> (TASK-VS-NNN)" --body "<scope, T1, approval>" | grep -oE '[0-9]+$')
 gh pr view "$PR" -R "SparqLab/$REPO" --json baseRefName,headRefName,headRefOid,mergeable
 HEAD_SHA=$(gh pr view "$PR" -R "SparqLab/$REPO" --json headRefOid -q .headRefOid)
-test "$HEAD_SHA" = "$(git -C "$R" rev-parse origin/main)" || echo "STOP: main moved after the dry run"
-gh pr merge "$PR" -R "SparqLab/$REPO" --merge --match-head-commit "$HEAD_SHA"
+[ -n "$MAIN_SHA" ] && [ "$HEAD_SHA" = "$MAIN_SHA" ] ||
+  { echo "STOP: PR head $HEAD_SHA is not the approved ${MAIN_SHA:-(MAIN_SHA unset)}"; exit 1; }
+gh pr merge "$PR" -R "SparqLab/$REPO" --merge --match-head-commit "$MAIN_SHA"
 git -C "$R" fetch origin
 test "$(git -C "$R" rev-parse 'origin/staging^{tree}')" = "$T1" || echo "STOP: merged tree differs from the dry run"
 S7=$(git -C "$R" rev-parse --short=7 origin/staging)
@@ -105,6 +111,8 @@ bash references/wait-rollout.sh upslip-staging-ecs "$REPO-staging=staging-sha-$S
 gh run list -R "SparqLab/$REPO" --workflow "Deploy STAGING" --limit 1 --json headSha,status,conclusion
 ```
 
+If the PR head is not `MAIN_SHA`, someone pushed to `main` after the approval: leave
+the PR unmerged and go back to step 1, because Earth has not approved those commits.
 If a tree differs, `origin/*` moved after the dry run: go back to step 1. Boot
 check: use `cloudwatch-log-evidence` on `/ecs/$REPO-staging` from the merge until
 2 minutes after COMPLETED. The new task reaches its listener, and there are no
@@ -141,7 +149,7 @@ B="release/TASK-VS-NNN-production"
 W="$TMP/promote-$REPO-prod"
 git -C "$R" worktree add -b "$B" "$W" origin/prod
 git -C "$W" merge --no-ff -m "Merge branch 'staging' into $B" origin/staging
-test "$(git -C "$W" rev-parse 'HEAD^{tree}')" = "$T2" || echo "STOP: tree differs from the dry run"
+test "$(git -C "$W" rev-parse 'HEAD^{tree}')" = "$T2" || { echo "STOP: tree differs from the dry run"; exit 1; }
 git -C "$W" push -u origin "$B"
 PR=$(gh pr create -R "SparqLab/$REPO" --base prod --head "$B" \
   --title "deploy(prod): <scope> (TASK-VS-NNN)" --body "<scope, T2, approval, rollback revision>" | grep -oE '[0-9]+$')
