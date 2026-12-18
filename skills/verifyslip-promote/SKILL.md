@@ -49,12 +49,13 @@ to Earth and wait; never work around it.
    before asking, so Earth approves real commits. STOP without approval for staging
    and for prod (one does not cover the other). Prod gets both
    `git log --no-merges origin/staging..origin/main` and `origin/prod..origin/staging`.
+   Record the full `origin/main` SHA listed; the approval covers that SHA, not the branch.
    STOP on any commit outside the approved work, showing Earth commits and authors
    (watcharapol-spl sometimes merges main to staging to prod without a PR); the only
    way on is Earth approving the larger scope. Never cherry-pick around, revert, or
    drop someone else's commit. STOP if prod does not run
    `production-sha-<origin/prod short>` or a deploy run is active (a push cancels it).
-2. **Dry run.** T1 = `git merge-tree --write-tree origin/staging origin/main`;
+2. **Dry run.** T1 = `git merge-tree --write-tree origin/staging <approved SHA>`;
    `commit-tree` T1 and merge-tree that commit with `origin/prod` to get T2.
    `diff --stat origin/staging T1` and `origin/prod T2` list only expected files.
    A plain `diff origin/prod origin/main` shows the prod-only files
@@ -69,11 +70,13 @@ to Earth and wait; never work around it.
    for large or hot tables. For a new or small table, cite the row count and the
    staging migration time and let Earth accept boot-time migration instead.
 5. **Staging.** Open a PR `main` → `staging` (as #103, #105), check `gh pr view`
-   shows that base and head, and merge it with a merge commit pinned to the head
-   (`--match-head-commit`); the merged tree must equal T1. Wait for
-   `staging-sha-<short>` with [references/wait-rollout.sh](references/wait-rollout.sh),
-   then check the run conclusion and boot logs (clean start, no ERROR or panic).
-   Staging proves boot, not behavior. STOP on FAILED, TIMEOUT, or a failed run (below).
+   shows that base and head, and merge it with a merge commit pinned to the approved
+   SHA (`--match-head-commit`), never to a re-fetched `origin/main`. STOP before merging
+   if the PR head differs: someone pushed after the approval. The merged tree must equal
+   T1. Wait for `staging-sha-<short>` with
+   [references/wait-rollout.sh](references/wait-rollout.sh), then check the run
+   conclusion and boot logs (clean start, no ERROR or panic). Staging proves
+   boot, not behavior. STOP on FAILED, TIMEOUT, or a failed run (below).
 6. **Prod.** In a temporary worktree (never the main checkout), branch
    `release/TASK-VS-NNN-production` from `origin/prod`, merge `origin/staging` (tree
    must equal T2), push the branch, and open a PR into `prod` (as #106, #107); merge
