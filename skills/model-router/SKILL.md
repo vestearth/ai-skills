@@ -1,13 +1,13 @@
 ---
 name: model-router
-description: Use when choosing model or effort for a new task or subtask, before review or audit delegation, or when task complexity does not match the running model in Claude Code, Codex, or Cursor.
+description: Use when choosing model or effort for a new task or subtask, before review or audit delegation, or when task complexity does not match the running model in Claude Code, Codex, or Grok Build.
 ---
 
 # Model Router
 
 ## Use When
 
-- Starting a task in Claude Code, Codex, or Cursor with guidance supplied.
+- Starting a task in Claude Code, Codex, or Grok Build with guidance supplied.
 - Considering permitted delegation, especially a review or completion audit.
 - Task complexity visibly does not match the running model's capabilities.
 
@@ -58,12 +58,18 @@ change the parent model, defaults, or authorization/completion gates.
      target-repo/task requirements, or human authorization gates.
 3. Apply the runner mapping below as a recommendation, not a model switch.
    Prefer the current available catalog over a stale name/effort in this table.
+   When the user explicitly asks for Codex Auto or a Codex routing recommendation,
+   use `auto-model-router` if available for the model, effort, and speed preview.
+   Its risk floors take precedence over this table for that recommendation.
+   For example, a bounded production fix can be `build` here and still meet
+   Auto's `critical` floor. Office risk, verification requirements, and
+   authorization gates apply regardless of the recommendation.
 
-| Complexity | Claude Code | Codex | Cursor |
+| Complexity | Claude Code | Codex | Grok Build |
 | --- | --- | --- | --- |
-| `quick` | Haiku; existing `scout` only when delegation is appropriate | `gpt-6-luna`, `low` | Current model/Auto; advise an available lighter model only if useful |
-| `build` | Sonnet, `medium` when supported; existing `worker` for resolved instructions | `gpt-6.1-sol`, `medium` | Current model/Auto if capable of meeting the quality bar |
-| `deep` | Opus, `high` when supported | `gpt-6.1-sol`, `high`; advise `xhigh` when needed | Advise an available reasoning model through per-task context |
+| `quick` | Haiku; existing `scout` only when delegation is appropriate | `gpt-6-luna`, `low` | `composer-2.5` |
+| `build` | Sonnet, `medium` when supported; existing `worker` for resolved instructions | `gpt-6.2-sol`, `medium` | `grok-4.7`, `medium` |
+| `deep` | Opus, `high` when supported | `gpt-6.2-sol`, `high`; advise `xhigh` when needed | `grok-4.7`, `high`; advise `xhigh` when needed |
 
    - **Claude:** use supported aliases rather than fixed version numbers.
      `opusplan` uses Opus in plan mode and Sonnet in execution; it does not
@@ -74,20 +80,26 @@ change the parent model, defaults, or authorization/completion gates.
      `Enter`, `/model <name>`, and `/effort <level>` can save defaults: never
      present them as session-only. Do not execute a switch, write settings, or
      set global overrides. See [model configuration](https://code.claude.com/docs/en/model-config).
-   - **Codex:** for a highly ambiguous investigation or a demonstrated Sol
-     capability gap, advise `gpt-6-astra`, `xhigh`. If Sol 6.1 is unavailable
-     but Sol 6 supports the requested effort, recommend `gpt-6-sol` instead.
+   - **Codex:** GPT-6.2 Sol is the default recommendation for coding work.
+     GPT-6.1 Sol is the previous generation. Recommend it as a fallback if
+     `gpt-6.2-sol` is unavailable and `gpt-6.1-sol` supports the requested
+     effort in the current catalog. For a highly ambiguous investigation or a
+     demonstrated Sol capability gap, advise `gpt-6.3-astra`, `xhigh`.
      If no suitable option is available, retain the current model and report
      the limitation; do not claim a switch. Do not default to `max`, `ultra`,
      or Fast. Use existing explorer/worker roles only when permitted. This
      skill does not change the separately installed Auto sidecar's policy.
-   - **Cursor oracle mode:** pass only the relevant guidance inline per task;
-     do not install persistent rules, skills, or agents. Mentioning Cursor in
-     frontmatter does not wire or load the skill. Check guidance use only in
-     that supplied context, not automatic skill discovery. `inherit` means
-     the parent's model, not a separate Auto selection. Do not assume Codex
-     model IDs or effort controls are supported by the Cursor account. See
-     [Cursor subagents](https://cursor.com/docs/subagents).
+   - **Grok Build** (formerly Cursor; `cursor-agent` and `agent` can run the same
+     CLI): check `grok models` first, because the catalog and the effort levels
+     depend on the plan. It may also list Claude, GPT, or Gemini models; say that
+     those are billed at list price before recommending one. Auto here is Grok
+     Build's own router, not `auto-model-router`. Do not present a model or effort
+     change, including `--model` and `--effort`, as session-only unless checked on
+     the installed version. Subagents inherit the parent's model unless
+     overridden, but the built-in `explore` may run on a faster one. Skill
+     discovery depends on the working directory: `grok inspect` shows what is
+     listed there, not what the model used. See
+     [available models](https://docs.grok.com/build/agents-window/help/models-and-usage/available-models).
 4. Apply the **delegation and review preflight**:
    - Work solo by default. Delegate only with authorization and a bounded,
      useful subtask; do not create agents or a mandatory multi-agent pipeline.
@@ -136,5 +148,5 @@ skill or a successful installation command is not evidence of a model switch.
   declined advice.
 - Setting `CLAUDE_CODE_SUBAGENT_MODEL` in Claude Code — it silently overrides
   every agent's `model:` frontmatter and breaks the scout/worker tiering.
-- Claiming Cursor auto-discovery, model execution, or quota savings from skill
-  text, installation exit codes, or recommendations alone.
+- Claiming Grok Build skill use, model execution, or quota savings from
+  `grok inspect`, installation exit codes, or recommendations alone.

@@ -76,7 +76,7 @@ the full v4 Tech Lead OS complete.
 | `post-merge-cleanup` | Tidying up after a merge or promote in one audited pass — worktrees, local and remote branches, the main checkout, and closed leftovers — deleting only the rows the user confirms, each with a recovery SHA |
 | `permission-tuner` | Turning repeated permission prompts into proposed risk-tiered allow/deny rules |
 | `mcp-audit` | Auditing connected MCP servers for tool-count overhead, redundancy, and actual usage |
-| `model-router` | Advising model/effort for Claude Code, Codex, and Cursor with shared complexity/risk rules, runner-specific mappings, and reviewer model checks |
+| `model-router` | Advising model/effort for Claude Code, Codex, and Grok Build with shared complexity/risk rules, runner-specific mappings, and reviewer model checks |
 | `completion-audit` | Auditing work another agent, handoff, PR, or past session claims is complete — re-run claimed checks against the real diff before accepting |
 | `multica-office-workflow` | Recording, starting, following up, or accepting Multica engineering work with repository scope, AI Office evidence links, and delivery gates |
 | `remove-ai-marks` | Stripping AI provenance from content we own — invisible Unicode in text, C2PA/EXIF/XMP and generator metadata on images, PDF, DOCX, SVG, HTML, Markdown — via the local watermarks-remover service |
