@@ -1,13 +1,13 @@
 ---
 name: model-router
-description: Use when choosing model or effort for a new task or subtask, before review or audit delegation, or when task complexity does not match the running model in Claude Code or Codex.
+description: Use when choosing model or effort for a new task or subtask, before review or audit delegation, or when task complexity does not match the running model in Claude Code, Codex, or Grok Build.
 ---
 
 # Model Router
 
 ## Use When
 
-- Starting a task in Claude Code or Codex with guidance supplied.
+- Starting a task in Claude Code, Codex, or Grok Build with guidance supplied.
 - Considering permitted delegation, especially a review or completion audit.
 - Task complexity visibly does not match the running model's capabilities.
 
@@ -58,18 +58,18 @@ change the parent model, defaults, or authorization/completion gates.
      target-repo/task requirements, or human authorization gates.
 3. Apply the runner mapping below as a recommendation, not a model switch.
    Prefer the current available catalog over a stale name/effort in this table.
-   When the user explicitly asks for Auto or a Codex routing recommendation,
+   When the user explicitly asks for Codex Auto or a Codex routing recommendation,
    use `auto-model-router` if available for the model, effort, and speed preview.
    Its risk floors take precedence over this table for that recommendation.
    For example, a bounded production fix can be `build` here and still meet
    Auto's `critical` floor. Office risk, verification requirements, and
    authorization gates apply regardless of the recommendation.
 
-| Complexity | Claude Code | Codex |
-| --- | --- | --- |
-| `quick` | Haiku; existing `scout` only when delegation is appropriate | `gpt-6-luna`, `low` |
-| `build` | Sonnet, `medium` when supported; existing `worker` for resolved instructions | `gpt-6.2-sol`, `medium` |
-| `deep` | Opus, `high` when supported | `gpt-6.2-sol`, `high`; advise `xhigh` when needed |
+| Complexity | Claude Code | Codex | Grok Build |
+| --- | --- | --- | --- |
+| `quick` | Haiku; existing `scout` only when delegation is appropriate | `gpt-6-luna`, `low` | `composer-2.5` |
+| `build` | Sonnet, `medium` when supported; existing `worker` for resolved instructions | `gpt-6.2-sol`, `medium` | `grok-4.7`, `medium` |
+| `deep` | Opus, `high` when supported | `gpt-6.2-sol`, `high`; advise `xhigh` when needed | `grok-4.7`, `high`; advise `xhigh` when needed |
 
    - **Claude:** use supported aliases rather than fixed version numbers.
      `opusplan` uses Opus in plan mode and Sonnet in execution; it does not
@@ -84,11 +84,22 @@ change the parent model, defaults, or authorization/completion gates.
      GPT-6.1 Sol is the previous generation. Recommend it as a fallback if
      `gpt-6.2-sol` is unavailable and `gpt-6.1-sol` supports the requested
      effort in the current catalog. For a highly ambiguous investigation or a
-     demonstrated Sol capability gap, advise `gpt-6.2-astra`, `xhigh`.
+     demonstrated Sol capability gap, advise `gpt-6.3-astra`, `xhigh`.
      If no suitable option is available, retain the current model and report
      the limitation; do not claim a switch. Do not default to `max`, `ultra`,
      or Fast. Use existing explorer/worker roles only when permitted. This
      skill does not change the separately installed Auto sidecar's policy.
+   - **Grok Build** (formerly Cursor; `cursor-agent` and `agent` can run the same
+     CLI): check `grok models` first, because the catalog and the effort levels
+     depend on the plan. It may also list Claude, GPT, or Gemini models; say that
+     those are billed at list price before recommending one. Auto here is Grok
+     Build's own router, not `auto-model-router`. Do not present a model or effort
+     change, including `--model` and `--effort`, as session-only unless checked on
+     the installed version. Subagents inherit the parent's model unless
+     overridden, but the built-in `explore` may run on a faster one. Skill
+     discovery depends on the working directory: `grok inspect` shows what is
+     listed there, not what the model used. See
+     [available models](https://docs.grok.com/build/agents-window/help/models-and-usage/available-models).
 4. Apply the **delegation and review preflight**:
    - Work solo by default. Delegate only with authorization and a bounded,
      useful subtask; do not create agents or a mandatory multi-agent pipeline.
@@ -137,3 +148,5 @@ skill or a successful installation command is not evidence of a model switch.
   declined advice.
 - Setting `CLAUDE_CODE_SUBAGENT_MODEL` in Claude Code — it silently overrides
   every agent's `model:` frontmatter and breaks the scout/worker tiering.
+- Claiming Grok Build skill use, model execution, or quota savings from
+  `grok inspect`, installation exit codes, or recommendations alone.
