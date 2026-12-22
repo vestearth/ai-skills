@@ -1,5 +1,5 @@
 ---
-description: Use SocratiCode as Cursor's navigation layer, then verify from repository evidence.
+description: Use SocratiCode as Grok Build's navigation layer, then verify from repository evidence.
 globs:
   - "**/*"
 alwaysApply: false
@@ -17,7 +17,7 @@ Use `ai-skills/skills/socraticode-discovery/SKILL.md`.
 4. **projectPath fallback:** primary `d:\llm` (remote) → `/Users/earth/Documents/GitHub` (local Docker SocratiCode on this machine) on failure, hang, timeout, or disconnect — before source inspection.
 5. If both projectPaths fail on MCP and CLI, say so and fall back to direct repository inspection.
 
-## Cursor Routing
+## Grok Build Routing
 
 - Start with `codebase_status` when available.
 - Use search/symbol/graph tools to locate likely files and dependencies.

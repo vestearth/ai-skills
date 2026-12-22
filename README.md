@@ -1,6 +1,6 @@
 # AI Skills
 
-Reusable AI working skills for Codex, Cursor, Claude, and other coding agents.
+Reusable AI working skills for Codex, Grok Build, Claude, and other coding agents.
 
 This repository is the reusable thinking layer for AI-assisted development. It should stay separate from project-specific orchestration tools such as `ai-dev-office/`.
 
@@ -14,7 +14,7 @@ This repository is the reusable thinking layer for AI-assisted development. It s
 
 Project repositories change. Teams, services, APIs, and deployment targets change. But many working principles should stay reusable: how to debug from evidence, review production risk, protect API contracts, verify dependencies, prepare releases, and use discovery tools without treating them as source-of-truth.
 
-Keeping those principles in a separate repository makes them portable across future work. A project can consume `ai-skills/` through `AGENTS.md`, Cursor rules, Claude skills, or other agent adapters without copying the same guidance into every codebase.
+Keeping those principles in a separate repository makes them portable across future work. A project can consume `ai-skills/` through `AGENTS.md`, Grok Build rules, Claude skills, or other agent adapters without copying the same guidance into every codebase.
 
 This keeps project repos focused on project-specific rules, while `ai-skills` keeps the reusable operating system for AI-assisted engineering.
 
@@ -220,7 +220,7 @@ These remain available for v1 compatibility and broader routing, but they are no
 Adapters should be thin. Do not duplicate full skill text in tool-specific files.
 
 - Codex: reference this repository from project `AGENTS.md`.
-- Cursor: use `.mdc` rules that route to the matching `skills/<skill>/SKILL.md`.
+- Grok Build: use `.mdc` rules that route to the matching `skills/<skill>/SKILL.md`.
 - Claude Code: expose each folder under `skills/` as a Claude-compatible skill.
 - Multica: import an approved canonical skill source into its workspace as a
   runtime snapshot; use the [Multica adapter](adapters/multica/README.md) for
@@ -235,7 +235,7 @@ Named-agent wiring is declared once in `adapters/agents-manifest.yaml`. Install
 all supported lane adapters into the parent workspace, or install/check one lane:
 
 The manifest validator also checks each adapter's declared identity: `name` in
-Claude and Cursor YAML frontmatter, and the top-level `name` in Codex TOML.
+Claude and Grok Build YAML frontmatter, and the top-level `name` in Codex TOML.
 
 The manifest tools require Ruby 2.4+ with its standard `yaml` library.
 
@@ -251,35 +251,42 @@ repository, preserves unrelated workspace agents, and supports a non-writing
 `--check` mode. Installation proves adapter wiring; it does not claim that a
 lane can launch successfully when credentials or runtime support are unavailable.
 
-### Cursor setup
+### Grok Build setup
 
-Cursor only auto-loads `.mdc` rules from `<workspace-root>/.cursor/rules/` — it
+Grok Build was formerly Cursor. The installer and the `--lane cursor` ID
+retain their original names. Check `grok inspect --json` in the target
+directory for the CLI's actual rules, skills, agents and MCP registrations.
+An installed IDE adapter does not guarantee CLI discovery. If a role is
+missing, point `grok --agent` at its Markdown definition or link it under
+`.grok/agents/`. Do not install skill routing in a deliberately isolated session.
+
+The Grok Build IDE loads `.mdc` rules from `<workspace-root>/.cursor/rules/` — it
 does **not** read `adapters/cursor/rules/` on its own. Use the installer so the
 rules land in the right place with the correct skill-path prefix for the folder
-you open as the Cursor workspace. Do not hand-copy the `.mdc` files.
+you open as the Grok Build workspace. Do not hand-copy the `.mdc` files.
 
 ```bash
-# Default — you open the PARENT folder that contains ai-skills/ as the Cursor
+# Default — you open the PARENT folder that contains ai-skills/ as the Grok Build
 # workspace (the recommended layout). Symlinks rules into <parent>/.cursor/rules,
 # keeping the committed `ai-skills/skills/...` prefix that resolves from there:
 scripts/install-cursor.sh
 # or target an explicit parent:
 scripts/install-cursor.sh --nested /path/to/project-root
 
-# You open ai-skills ITSELF as the Cursor workspace: rewrites the prefix to
+# You open ai-skills ITSELF as the Grok Build workspace: rewrites the prefix to
 # `skills/...` and copies into ai-skills/.cursor/rules:
 scripts/install-cursor.sh --standalone
 ```
 
-Which folder is your workspace? In Cursor, the top item in the file explorer is
+Which folder is your workspace? In Grok Build, the top item in the file explorer is
 the workspace root. If it's the parent containing `ai-skills/`, use the default;
 if it's `ai-skills` itself, use `--standalone`.
 
 Rules use `globs` + `alwaysApply: false`, so they attach when you edit a
 matching file (e.g. `*.proto`, `go.mod`), not on every prompt. After install,
-edit a matching file and confirm the rule appears in Cursor's active context.
+edit a matching file and confirm the rule appears in Grok Build's active context.
 
-An operator who runs several agents and keeps Cursor as an intentionally
+An operator who runs several agents and keeps Grok Build as an intentionally
 un-wired oracle lane (see knowledge-base ADR-0002) should simply not run this.
 
 ### Claude Code setup
@@ -328,7 +335,7 @@ scripts/skill-usage-report.py --agent codex --codex-usage --since 2026-09-16 --u
 
 It reports Claude (intent-skill call rate overall and by turn position, task-
 notification noise, keyword-row hit rate), Codex (sessions with an ai-skills
-`SKILL.md` read, per month), and Cursor (assistant-side skill paths; low
+`SKILL.md` read, per month), and Grok Build (assistant-side skill paths; low
 confidence). Counts are not a quality judgment; the docstring lists the known
 measurement traps.
 The opt-in Codex usage summary reads recorded `token_count` events and reports
@@ -359,13 +366,13 @@ scripts/validate-skills.sh
 
 The validator checks skill frontmatter, required contract sections, folder/name
 alignment, skill coverage across README / VERSION / root `AGENTS.md` / Codex /
-Cursor adapters, Games Labs playbook coverage across every routing surface, and
+Grok Build adapters, Games Labs playbook coverage across every routing surface, and
 that the paths a `SKILL.md` points at resolve to real files.
 
 Smoke-test the installers with:
 
 ```bash
-scripts/test-install-cursor.sh   # Cursor: nested + standalone layouts
+scripts/test-install-cursor.sh   # Grok Build: nested + standalone layouts
 scripts/test-install-claude.sh   # Claude: sync + prune + idempotent
 scripts/test-install-agents.sh   # Named agents: manifest + prune + check + repair
 ```

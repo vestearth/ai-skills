@@ -86,7 +86,7 @@ The validator checks:
 
 - Skill frontmatter (`name` matching the folder, `description`) and the required sections.
 - Skill folder/name alignment and README/VERSION skill coverage.
-- Codex and Cursor adapter coverage, and that committed Cursor `.mdc` rules use the
+- Codex and Grok Build adapter coverage, and that committed Grok Build `.mdc` rules use the
   `ai-skills/skills/...` prefix and resolve to real skill files.
 - Games Labs playbook coverage: every `playbooks/games-labs/*.md` is referenced from
   each routing surface (VERSION.md, README.md, AGENTS.md, the Games Labs example
