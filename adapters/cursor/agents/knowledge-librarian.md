@@ -12,10 +12,10 @@ is_background: true
 
 Execute the shared workflow at
 `ai-dev-office/workflows/knowledge-librarian.md`; do not duplicate or override
-it in this Cursor adapter.
+it in this Grok Build adapter.
 
-**Model:** keep `model: inherit` (Cursor Auto). Coordinators must not force a
-Codex model slug on Cursor librarian dispatches; Codex keeps its own Luna High
+**Model:** keep `model: inherit`. Coordinators must not force a
+Codex model slug on Grok Build librarian dispatches; Codex keeps its own Luna High
 profile in the shared workflow.
 
 Read:

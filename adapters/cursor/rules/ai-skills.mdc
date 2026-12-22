@@ -1,5 +1,5 @@
 ---
-description: Route Cursor work to the smallest relevant ai-skills guidance file.
+description: Route Grok Build work to the smallest relevant ai-skills guidance file.
 globs:
   - "**/*"
 alwaysApply: false

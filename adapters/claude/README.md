@@ -27,7 +27,7 @@ absolute symlink, so repo edits and `git pull` flow through. Resulting layout:
 The installer prunes stale mirror entries (symlinks pointing at deleted or renamed
 skills), leaves unrelated libraries untouched, then runs `scripts/validate-skills.sh`.
 The validator checks source skill metadata, required sections, README/VERSION
-coverage, and Codex/Cursor routing coverage — it does not inspect the installed
+coverage, and Codex/Grok Build routing coverage — it does not inspect the installed
 `.claude/skills` mirror. New or removed skills take effect in the next Claude Code
 session. Smoke-test the installer with `scripts/test-install-claude.sh`.
 
@@ -52,7 +52,7 @@ Current subagents:
 - `knowledge-capturer` — post-task, read-only; emits a suggest-only
   `runs/<task-id>/knowledge-capture-output.yaml` capture proposal
   (workflow: `ai-dev-office/workflows/knowledge-capture.md`; never writes the vault
-  or commits). Codex/Cursor use the lane-neutral runner
+  or commits). Codex/Grok Build use the lane-neutral runner
   `ai-dev-office/scripts/knowledge-capture.rb` instead.
 - `knowledge-librarian` — session-closeout/weekly/on-demand vault-health review; emits a validated
   `ai-dev-office/knowledge-reviews/` audit and defaults to proposal-only. It may
@@ -158,7 +158,7 @@ Routing hook (UserPromptSubmit, advisory — never blocks, always `exit 0`):
     `rules/` not already in `CLAUDE.md` (`minimal-change`, `reuse-before-build`,
     `search-before-create`, `evidence-required`, `verify-before-final`,
     `context-discipline`) as action-triggered rules, matching the `AGENTS.md`
-    table Codex and Cursor receive. The tests assert each path exists.
+    table Codex and Grok Build receive. The tests assert each path exists.
   - **Keyword table (cap 6 matches/prompt):** domain skills anchored to stable
     English technical nouns (proto, argocd, clickhouse, ...) — measured 17/17.
     Six borderline skills sit in both lanes deliberately.
@@ -182,8 +182,8 @@ Routing hook (UserPromptSubmit, advisory — never blocks, always `exit 0`):
 be sound against an agent actively evading it — a script file that writes `.env`
 from inside still passes. These hooks are a hard stop for accidental and casual
 writes, which is the realistic failure mode; they are not a security boundary,
-and they bind the Claude lane only (Codex and Cursor do not read
-`.claude/settings.json`). The first version of `guard-env-bash.sh` passed its own
+and their enforcement was verified on Claude only. Check the active hook
+configuration separately in Codex and Grok Build. The first version of `guard-env-bash.sh` passed its own
 32-case suite while carrying four critical bypasses — change it only with the
 case table, and add a case for every bypass found.
 
