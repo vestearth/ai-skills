@@ -57,3 +57,27 @@ match	post-merge-cleanup	สลับ checkout หลักไป main
 nomatch	post-merge-cleanup	เก็บกวาด slop ใน diff ก่อน commit
 nomatch	post-merge-cleanup	merge PR นี้ได้ไหม
 match	deslop	เก็บกวาด slop ใน diff ก่อน commit
+match	ui-ux-design	ออกแบบหน้าเช็กเอาต์ภาษาไทยให้ใช้ง่ายบนมือถือ
+match	ui-ux-design	ช่วยออกแบบ UI ระบบจัดคิว
+match	ui-ux-design	Design UX for checkout
+match	ui-ux-design	สร้างหน้าเว็บสำหรับร้านอาหาร
+match	ui-ux-design	ช่วยปรับ UX ของฟอร์มสมัครสมาชิก
+match	ui-ux-design	ทำ landing page ให้ร้านกาแฟ
+match	ui-ux-design	Redesign the admin dashboard for faster triage
+match	ui-ux-design	Polish the checkout form without changing our brand
+match	ui-ux-design	Choose a color palette and typography for a new app
+match	ui-ux-design	Use $ui-ux-design with no other design skills installed
+nomatch	ui-ux-design	Implement the approved Figma component exactly as supplied
+match	frontend-ui-review	Implement the approved Figma component exactly as supplied
+match	frontend-ui-review	ช่วยตรวจว่าบนมือถือสระและวรรณยุกต์โดนตัดไหม
+match	frontend-ui-review	ตรวจว่าหน้ามือถือข้อความล้นไหม
+match	frontend-ui-review	Review visual regression on checkout
+match	frontend-ui-review	Check modal focus after closing with Escape
+nomatch	frontend-ui-review	Review database regression on checkout
+nomatch	frontend-ui-review	ตรวจการสะกดวรรณยุกต์ในบทความ
+nomatch	ui-ux-design	ตรวจ responsive ของหน้าเดิมเทียบ Figma
+nomatch	ui-ux-design	Review the dashboard API latency
+nomatch	ui-ux-design	Redesign the database schema
+nomatch	ui-ux-design	Build a platform for streaming events
+nomatch	ui-ux-design	Create a screenshot test
+nomatch	ui-ux-design	ติดตั้ง Hallmark กับ Impeccable แล้วหรือยัง

@@ -12,6 +12,7 @@ Verify claims with the strongest practical evidence available before reporting c
 - After implementing or modifying code.
 - Before claiming a bug is fixed.
 - Before saying tests, build, lint, typecheck, CI, or deployment are clean.
+- Before confirming a rendered UI, responsive layout, interaction or accessibility fix.
 - Before handing work to reviewer, QA, mobile, frontend, DevOps, or vendor.
 - Before merging, deploying, releasing, or writing rollout notes.
 - When debugging a reported issue.
@@ -44,11 +45,45 @@ Prevent false completion claims by comparing expected outcomes against concrete 
 1. Define what should be true.
 2. Identify the claim being checked: behavior, contract, compilation, dependency safety, migration safety, runtime config, or documentation accuracy.
 3. Choose the strongest practical check: test, build/typecheck, lint, contract/schema/proto generation, migration dry run, runtime evidence, search confirmation, or manual inspection.
-4. Run or inspect the evidence.
+4. Run the check or inspect the supplied evidence. Identify the target
+   revision and environment where relevant. Attribute supplied results to
+   their source. Check the tool response before quoting output.
 5. Compare actual result with expected outcome.
 6. Compare the claim's scope against what the checks actually covered. The claim must not exceed the packages, suites, environments, or code paths the executed commands reached — narrow the claim, run the check that closes the gap, or report `partial` with the uncovered scope named.
 7. If verification fails, fix and retry, narrow the claim, or report the blocker.
-8. Report what was verified and what was not verified.
+8. Report the result per acceptance criterion. Pass a narrow claim when
+   the evidence fully covers it. Do not add unrelated gates.
+
+### Separate execution from the result
+
+An attempted command can fail before the check starts. If a sandbox denies
+execution, a browser fails to launch, or the runner returns no usable output,
+quote the actual diagnostic and mark the affected check unverified. An exit
+code alone cannot identify which assertion failed. Label predictions from
+source inspection as inferences. Never reconstruct logs, counts or timings.
+Retry through an available authorized path or state the missing check.
+
+Keep observed failures explicit even when other checks are blocked. For
+mixed results, report each pass, failure and gap separately. Withhold
+sign-off while any required criterion fails or lacks evidence.
+
+### Frontend claims
+
+Use only the rows relevant to the requested outcome. For a detailed UI
+review, use `frontend-ui-review` when available.
+
+| Claim | Evidence that supports it |
+| --- | --- |
+| Build or type safety | The named command and its actual results. A component test covers only the behavior it exercises. |
+| Appearance | A render compared with the intended design. For a screenshot, name the route, browser, CSS width, locale, theme and state when known. Limit the claim to visible details. |
+| Mobile or localized fix | Recheck the original browser, width, device, data and language after fonts load. Verify the failing condition, such as Thai marks on wrapped text. Distinguish emulation from device evidence. |
+| Interaction | Exercise the control and verify the resulting state, navigation or output. A visible button does not prove the action works. Check error and recovery paths when claimed. |
+| Accessibility | Match the input or assistive technology to the claim. Check keyboard activation and focus movement directly. Verify announcements with a screen reader. Limit automated scan results to the rules and states scanned. |
+| External effect | Identify stubs. Confirm consequential effects and counts through an authorized test environment and provider or system records. A success message alone cannot establish them. |
+
+If browser access is unavailable, retain valid lower-level results and
+identify which render or action remains unchecked. State the smallest
+practical follow-up without treating an unavailable check as a product bug.
 
 ## Canonical Evidence
 

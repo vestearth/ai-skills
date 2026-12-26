@@ -76,6 +76,7 @@ Recommended skills:
 - library-docs-lookup
 - cloudwatch-log-evidence
 - verifyslip-promote
+- ui-ux-design
 - frontend-ui-review
 - clickhouse-io
 - api-contract-review

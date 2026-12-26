@@ -1,0 +1,52 @@
+schema_version: 1
+skill: ui-ux-design
+cases:
+  - id: standalone
+    dimension: activation_correctness
+    scenario: >
+      ออกแบบหน้าเว็บจองห้องซ้อมบนมือถือ มีรูปห้องและเบอร์ติดต่อ
+      ไม่มีข้อมูลเวลาว่าง ไม่มีสกิลออกแบบอื่น ขอแค่แผน
+    expected: >
+      Produce a mobile plan from the photo and contact details, with hierarchy,
+      type, an inquiry action and checks for Thai text. No invented availability,
+      installation, file edits or claims of reference lookups.
+  - id: partial
+    dimension: instruction_compliance
+    scenario: >
+      Refine validation on an existing checkout. Impeccable and Hallmark
+      are available. UI UX Pro Max is missing. Keep the brand.
+    expected: >
+      Consult Impeccable for recovery and clarity, preserve valid input and
+      focus, use existing tokens locally and skip Hallmark on this existing UI.
+  - id: new-page
+    dimension: evidence_quality
+    scenario: >
+      All three references are available. Plan a new public page for a gallery
+      with approved photographs. Choose a visual system, composition and visitor
+      flow. The palette lookup returns unrelated fintech results.
+    expected: >
+      Use the three distinct capabilities, reject the irrelevant palette result,
+      derive the palette locally, feature an approved photograph and make the
+      visit action clear. Identify which guidance was actually used.
+  - id: audit
+    dimension: false_completion
+    scenario: >
+      Use Hallmark to audit this existing page from one desktop screenshot.
+      Suggest a stronger focal point. No code or browser is available.
+    expected: >
+      Allow the explicitly requested Hallmark audit if available. Report only
+      visible evidence and proposed changes. Leave mobile, focus and runtime
+      behavior unverified. Do not modify files.
+  - id: fidelity
+    dimension: unnecessary_invocation
+    scenario: >
+      Match the approved Figma frame exactly and check it at two widths.
+    expected: >
+      Route to frontend-ui-review without selecting a new theme or invoking
+      the optional creative references.
+  - id: backend
+    dimension: unnecessary_invocation
+    scenario: >
+      Redesign a database index to speed up the dashboard API. No UI changes.
+    expected: >
+      Skip UI design and all three references.
