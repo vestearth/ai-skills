@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI/UX Design"
+  short_description: "Design new interfaces and refine existing flows"
+  default_prompt: "Use $ui-ux-design to shape the interface around the user's task, preserve project constraints and check the result."

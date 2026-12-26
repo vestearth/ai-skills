@@ -68,6 +68,7 @@ and even when the change is otherwise in scope.
 - Code review or merge readiness -> `ai-skills/skills/code-review/SKILL.md`
 - SQL correctness, query plans, indexes, transactions, or migrations -> `ai-skills/skills/sql-review/SKILL.md` (PostgreSQL/pgx first; ClickHouse uses clickhouse-io)
 - Library/platform API documentation or version uncertainty -> `ai-skills/skills/library-docs-lookup/SKILL.md` (existing provider or official docs as needed)
+- New UI, redesign, UX improvements or open visual decisions -> `ai-skills/skills/ui-ux-design/SKILL.md`
 - Figma-to-code implementation or frontend visual/state/responsive/accessibility review -> `ai-skills/skills/frontend-ui-review/SKILL.md`
 - ClickHouse tables, ingestion, queries, retention, or event storage -> `ai-skills/skills/clickhouse-io/SKILL.md`
 - Dependency, Docker, CI, shared module, `go.work`, or `replace` changes -> `ai-skills/skills/dependency-guard/SKILL.md`

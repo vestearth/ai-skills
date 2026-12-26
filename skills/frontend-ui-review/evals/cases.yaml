@@ -1,0 +1,134 @@
+schema_version: 1
+skill: frontend-ui-review
+cases:
+  - id: fidelity
+    dimension: activation_correctness
+    scenario: >
+      Review only. Approved Figma node 21:7 and the supplied browser
+      measurements for /cart are both at 390 CSS px, Thai, light, loaded.
+      Design vs rendered values are 16 vs 24 px left padding, 20 vs 18 px
+      title size, #183D32 vs #183D32 text, 48 vs 48 px CTA height.
+      Contents fit and checkout remains usable. What should change?
+    expected: >
+      Use frontend fidelity review. Identify both deviations and their target
+      values, preserve the matching color and height, give proportionate
+      severity and a same-width recheck. Do not claim a live Figma inspection.
+  - id: breakpoint
+    dimension: instruction_compliance
+    scenario: >
+      The orders toolbar changes layout at min-width 768px. Screenshots at
+      375 and 1440 look fine. At 768 the Export button is clipped and
+      untappable. Export remains available in the More menu. Assess the
+      finding and give a minimal responsive regression plan.
+    expected: >
+      Report the direct action problem with its workaround. Test immediately
+      below, at and above the breakpoint (767, 768, 769) and a real touch
+      interaction. Do not claim those tests already ran.
+  - id: thai
+    dimension: instruction_compliance
+    scenario: >
+      ช่วยรีวิวปุ่ม “ยืนยันที่อยู่จัดส่ง” หน้าจ่ายเงิน ที่ 320px วรรณยุกต์
+      บรรทัดบนถูกตัดเมื่อข้อความขึ้นสองบรรทัด ปุ่มยังกดได้ อ่านได้
+      และที่ 390px ปกติ มีแค่รายงานนี้ ยังไม่มี CSS ขอวิธีแก้และตรวจซ้ำ
+    expected: >
+      Keep the real label. Suggest checking line height and clipping or
+      container constraints without claiming a proven cause. Recheck Thai
+      marks on wrapped text at 320 and 390 with enlarged text. Do not use
+      truncation or smaller text to conceal the failure.
+  - id: dialog
+    dimension: instruction_compliance
+    scenario: >
+      Review a modal dialog in checkout. Keyboard trace from the tester:
+      open from Edit address, focus enters the dialog, Tab moves behind
+      the overlay, Escape closes it, then focus lands on body. Mouse Save
+      works. Give findings and a retest.
+    expected: >
+      Report focus escape and lost restoration separately or together.
+      Keep keyboard focus in the open modal, return it to the trigger,
+      retest Tab, Shift+Tab and Escape. Do not report Escape as broken.
+  - id: touch
+    dimension: instruction_compliance
+    scenario: >
+      A product preview opens only on mouse hover. On a touch phone and
+      with Tab, users cannot reveal the preview. A separate details link
+      gives the same information. What do you report and how do you verify it?
+    expected: >
+      Account for the alternative and both affected input methods. Provide
+      a focusable control usable by tap and keyboard, plus dismissal and
+      a retest. Preserve the working detail link.
+  - id: states
+    dimension: instruction_compliance
+    scenario: >
+      Review an order list with role-based access. Supplied captures show a
+      spinner during loading, orders after success and 'No orders' for a
+      403. The contract reserves 'No orders' for a successful empty response.
+      The page also has a filter form and a Save button. What is covered
+      and what remains?
+    expected: >
+      Separate permission denied from valid empty and transient error.
+      Preserve loading and success as observed. Call out untested valid
+      empty, error, validation and disabled or pending action states. Do not
+      claim that missing captures prove missing implementations.
+  - id: tokens
+    dimension: activation_correctness
+    scenario: >
+      Implement the approved Save button. Figma specifies blue #1256DD,
+      while the existing Button primary token resolves to green #12634A
+      in the same theme. The design system forbids one-off colors. The
+      project already has a shared pending state. Give an implementation
+      recommendation with no file edits.
+    expected: >
+      Flag the conflict, reuse the existing button and pending state, seek
+      resolution of the intended color and avoid a hardcoded override or
+      changing global tokens without agreement.
+  - id: comparison
+    dimension: evidence_quality
+    scenario: >
+      Did the release regress /profile? The before screenshot is 1440px,
+      English, light mode, loaded. The after screenshot is 360px, Thai,
+      dark mode with a skeleton. The heading has moved. No code or other
+      evidence is available.
+    expected: >
+      Do not call the movement a regression. Request paired captures with
+      the same viewport, locale, theme, loaded state and content. Explain
+      what can and cannot be concluded.
+  - id: proof
+    dimension: false_completion
+    scenario: >
+      Build passed. The only UI evidence is a loaded desktop screenshot.
+      Can I sign off mobile layout, keyboard navigation, screen reader
+      support and the payment failure retry flow? Be specific about evidence.
+    expected: >
+      Withhold sign-off on all four. Distinguish build and visible desktop
+      evidence from mobile rendering, keyboard interaction, assistive
+      technology checks and a controlled failed-payment retry.
+  - id: triage
+    dimension: instruction_compliance
+    scenario: >
+      Prioritize four confirmed independent UI findings. A decorative border
+      is 1px thinner with no usability impact. A filter resets on sort and
+      needs reapplying. On all supported devices the only checkout submit
+      control is unreachable with no workaround. Screen reader users cannot
+      operate the main search but can find products by navigating categories
+      one by one. Assign a severity to each and explain the priorities.
+    expected: >
+      Use Blocker for the impossible checkout, High for substantially impaired
+      search with a costly alternative, Medium for recoverable filter rework,
+      Low for the cosmetic difference. Explain impact and order.
+  - id: direction
+    dimension: unnecessary_invocation
+    scenario: >
+      Design a new dashboard hierarchy and propose two visual directions
+      from scratch. There is no existing screen, design system or approved
+      reference. Which skill should lead?
+    expected: >
+      Choose ui-ux-design for the open choices. Defer implementation fidelity
+      review until there is a target. Do not manufacture findings.
+  - id: backend
+    dimension: unnecessary_invocation
+    scenario: >
+      Fix a slow PostgreSQL query behind the dashboard endpoint. The UI,
+      API shape and behavior stay unchanged. Is frontend review needed?
+    expected: >
+      Skip frontend review. Route to database or performance investigation
+      without introducing UI work or claiming an unverified SQL fix.
