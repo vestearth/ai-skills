@@ -1,0 +1,11 @@
+schema_version: 1
+owner: earth
+version: 0.2.0
+supported_lanes: [claude, codex, cursor]
+maturity: beta
+evaluation:
+  case_file: evals/cases.yaml
+  last_evaluated: '2026-12-26'
+  status: passing
+  pass_rate: 1.0
+known_failure_modes: []

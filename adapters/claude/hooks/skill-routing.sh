@@ -90,7 +90,8 @@ k8s-deploy-review~k8s/k3s manifest, ArgoCD, probes, image ref~kubernetes| k8s | 
 cicd-pipeline-review~GitHub Actions, Dockerfile, build-push job~github actions|workflow|dockerfile|build push|pipeline| ci cd
 secrets-management~secret/credential/token/.env/kubeconfig~secret|credential|access token|bearer token|api token|refresh token|auth token|jwt| env |kubeconfig|api key|รหัสผ่าน
 dependency-guard~go.mod, Dockerfile, CI, shared dependency~go mod|go get|dependency|dependencies|bump|upgrade|package json
-frontend-ui-review~หน้า/component เทียบ Figma + design system~figma|tailwind|component| ui |หน้าจอ|responsive|frontend|css
+ui-ux-design~ออกแบบ UI ใหม่หรือปรับ UX เมื่อยังเลือกแนวทางได้~ (design|redesign|build|create|polish|improve|refine) (.* )?(website|dashboard|screen|form|page|component|ui|ux)s? | (ui|ux) (design|polish|redesign) |color palette|typography|(ออกแบบ|สร้าง|ทำ) ?(หน้าเว็บ|เว็บไซต์|landing page)|ออกแบบ(หน้า|เว็บ|ฟอร์ม)|(ออกแบบ|ปรับ|ปรับปรุง) ?(ui|ux|ดีไซน์)
+frontend-ui-review~เทียบแบบและตรวจการแสดงผล ข้อความล้น และการโต้ตอบ~figma|tailwind|component| ui |หน้าจอ|responsive|frontend|css|visual regression|(modal|dialog) focus|(มือถือ|ปุ่ม|ฟอร์ม).*(ข้อความ|สระ|วรรณยุกต์).*(ล้น|ตัด|ซ้อน)
 vendor-integration~provider callback, payout, launch URL, signature~vendor|callback|seamless|payout|balance| hmac |signature|third party
 microservice-boundary-review~ownership / service ไหนควรถือ logic นี้~boundary|ownership|service ไหน|ควรอยู่ service|แยก service
 tech-lead-review~architecture, cross-team impact, long-term maintainability~architecture|สถาปัตย|scalab|maintainab|long term|ระยะยาว
